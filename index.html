@@ -599,6 +599,51 @@ html[data-night="1"] .trsum{background:#2E2619}
   .shell.col .sname,.shell.col .slbl,.shell.col .sun,.shell.col .sstats,.shell.col .stimer,.shell.col .slogo,.shell.col .sav{display:revert}
   .shell.col .sitem{justify-content:flex-start;padding:7px 8px}
 }
+/* Máy tính: gọn hơn, vẫn dễ đọc */
+@media (min-width:1024px){
+  html{font-size:14.5px}
+  body{font-size:15px;line-height:1.45}
+  .wrap{gap:14px !important;padding:16px 22px 110px !important;max-width:1280px}
+  .card{padding:14px 16px;gap:9px;border-radius:18px}
+  h1{font-size:1.75rem} h2{font-size:1.12rem} h3{font-size:.98rem}
+  .slim{padding:10px 16px}.slim h1{font-size:1.25rem}
+  .stats{gap:8px}.stat{padding:7px 10px;border-radius:13px}.stat b{font-size:1.18rem}.stat span{font-size:.74rem}
+  .hstats{margin-top:8px}
+  .hero{gap:14px}
+  .pal .palbtn svg{width:78px;height:78px}
+  .htimer{padding:24px 10px 10px}.htimer .clock{font-size:2rem}
+  .item,.goal,.ev,.tx{padding:6px 10px;border-radius:12px}
+  .list{gap:6px}
+  .btn{padding:6px 14px}.btn.small{padding:3px 10px}
+  input[type=text],input[type=number],input[type=time],input[type=date],textarea,select{padding:6px 10px;border-radius:11px}
+  textarea{min-height:56px}
+  .big{font-size:1.45rem}
+  .cups{max-width:270px}
+  .check{width:28px;height:28px}.step,.del{width:26px;height:26px}
+  table.week{font-size:.78rem}.cell{width:24px;height:24px}
+  .chart{height:120px}
+  .day{aspect-ratio:auto;height:48px;border-radius:11px;font-size:.85rem}
+  .blank{aspect-ratio:auto;height:48px}
+  .cal{gap:4px}
+  .cd{padding:9px 10px}.cd b{font-size:1.6rem}
+  .ccard{padding:9px 12px}.cc-name,.cc-room{font-size:1.02rem}
+  .wbig .coin{width:32px;height:32px}.wbig b{font-size:1.9rem}
+  .clock{font-size:3rem}
+  .side{width:244px;padding:12px 10px;gap:10px}
+  .sitem{font-size:.95rem}
+  .sstats{grid-template-columns:1fr 1fr}.sstats div:first-child{grid-column:1 / -1}.sstats b{font-size:1rem}
+  .sitem{padding:5px 8px;gap:10px;border-radius:13px}
+  .sic{width:32px;height:32px;border-radius:10px}.sic svg{width:18px;height:18px}
+  .slogo svg{width:36px;height:36px}.sname{font-size:1.12rem}
+  .stimer .clock{font-size:1.4rem}
+  .hbt{font-size:.76rem}.hdot{width:14px;height:14px}.hbt .hbn{font-size:.88rem}
+  .trt{font-size:.84rem}.trt th{padding:6px}.trt td{padding:4px 6px}
+}
+.trtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.trprog{display:grid;gap:8px;background:var(--bg);border-radius:14px;padding:12px 14px}
+.trbar{display:flex;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.trbar i{display:block;height:100%}
+.trmv{font-size:.72rem;padding:2px 8px;margin-right:4px;white-space:nowrap}
+.gpar{font-size:.75rem;color:var(--muted);font-weight:700}
 /* Sổ tiết kiệm */
 .lock{display:grid;gap:10px;justify-items:start}
 .lock svg{width:44px;height:44px}
@@ -647,7 +692,7 @@ html[data-night="1"] .trsum{background:#2E2619}
     {id:2,name:'Mệt',col:'#D8C6FF',m:'M11.5 21.5 Q16 19.5 20.5 21.5',sleepy:true},
     {id:1,name:'Buồn',col:'#FFB8CB',m:'M11 22.5 Q16 17.5 21 22.5'}
   ];
-  var TABS = [['hom-nay','Today','t1'],['habits','Habits','t5'],['muc-tieu','Goals','t7'],['lich','Calendar','t2'],['lich-hoc','Class Schedule','t6'],['bang-diem','Academy Transcript','t8'],['bao-cao','Reports','t4'],['chi-tieu','Spending','t3']];
+  var TABS = [['hom-nay','Today','t1'],['habits','Habits','t5'],['muc-tieu','Goals','t7'],['lich','Calendar','t2'],['bang-diem','Academy Transcript','t8'],['bao-cao','Reports','t4'],['chi-tieu','Spending','t3']];
   var SKINS = [['keo','Kẹo ngọt','#E0588C'],['bien','Biển xanh','#3B7DD6'],['matcha','Matcha','#2A9A6E'],['hoanghon','Hoàng hôn','#CC6830'],['oaihuong','Oải hương','#7A58D6']];
   var PALS = [['meo','Mèo'],['tho','Thỏ'],['gau','Gấu'],['ga','Gà con']];
   var NIGHTS = [['auto','Tự động (tối 19h–6h)'],['off','Luôn sáng'],['on','Luôn tối']];
@@ -691,8 +736,8 @@ html[data-night="1"] .trsum{background:#2E2619}
   var lastDrink = lsGet(LW) || Date.now();
   var snoozeUntil = 0;
   var validTab = function(t){ return TABS.some(function(x){ return x[0] === t; }); };
-  var tab = location.hash.slice(1);
-  if(!validTab(tab)) tab = lsGet(LTab);
+  var tab = location.hash.slice(1); if(tab === 'lich-hoc') tab = 'lich';
+  if(!validTab(tab)){ tab = lsGet(LTab); if(tab === 'lich-hoc') tab = 'lich'; }
   if(!validTab(tab)) tab = 'hom-nay';
   var cs = lsGet(LC) || {};
   var nowD = new Date();
@@ -1015,11 +1060,11 @@ html[data-night="1"] .trsum{background:#2E2619}
     for(var i=6;i>=0;i--){ var d = new Date(); d.setDate(d.getDate()-i); days.push(d); }
 
     var cds = upcomingCds(), tdc = classesToday();
-    var h = (tdc.length ? '<section class="card pink span2"><div class="head"><h2>Lớp hôm nay</h2><a class="link" href="#lich-hoc" style="text-decoration:none">Xem lịch học</a></div><div class="cgrid">' + tdc.map(function(c){ return classCard(c, {today: true}); }).join('') + '</div></section>' : '');
-    if(!S.name) h = '<section class="card mint span2"><h2>Chào bạn mới! Mèo nên gọi bạn là gì?</h2><form class="add" id="setName"><input type="text" class="nmIn" maxlength="30" placeholder="Tên của bạn" aria-label="Tên của bạn"><button class="btn primary" type="submit">Lưu tên</button></form></section>' + h;
-    h += '<section class="card peach span2 todosec">' + vTodoList(t, 'addTodo') + '</section>';
+    var h = S.name ? '' : '<section class="card mint span2"><h2>Chào bạn mới! Mèo nên gọi bạn là gì?</h2><form class="add" id="setName"><input type="text" class="nmIn" maxlength="30" placeholder="Tên của bạn" aria-label="Tên của bạn"><button class="btn primary" type="submit">Lưu tên</button></form></section>';
     h += '<section class="card lilac span2 cdsec"><div class="head"><h2>Đếm ngược</h2><span class="cdnavs"><button class="navbtn prev" data-act="cdNav" data-v="-1" aria-label="Xem mục trước">‹</button><button class="navbtn next" data-act="cdNav" data-v="1" aria-label="Xem mục sau">›</button></span><a class="link" href="#lich" style="text-decoration:none">Thêm ngày</a></div>'
-      + (cds.length ? cdTiles(cds).replace('<div class="cds">', '<div class="cds cdrow">') : '<p class="muted">Chưa có ngày thi hay hạn nộp bài nào. Thêm ở mục Lịch nhé.</p>') + '</section>';
+      + (cds.length ? cdTiles(cds).replace('<div class="cds">', '<div class="cds cdrow">') : '<p class="muted">Chưa có ngày thi hay hạn nộp bài nào. Thêm ở mục Calendar nhé.</p>') + '</section>';
+    if(tdc.length) h += '<section class="card pink"><div class="head"><h2>Lớp hôm nay</h2><a class="link" href="#lich" style="text-decoration:none">Xem lịch học</a></div><div class="cgrid">' + tdc.map(function(c){ return classCard(c, {today: true}); }).join('') + '</div></section>';
+    h += '<section class="card peach todosec' + (tdc.length ? '' : ' span2') + '">' + vTodoList(t, 'addTodo') + '</section>';
 
     var iH = h.length;
 
@@ -1122,7 +1167,7 @@ html[data-night="1"] .trsum{background:#2E2619}
     var h = '<div class="head"><h2>' + (formId === 'addTodo' ? 'Việc cần làm hôm nay' : 'Việc cần làm') + '</h2>'
       + '<span class="tdsum">' + (st.n ? st.d + '/' + st.n + ' xong' : '') + '</span>'
       + '<button class="link" data-act="editT">' + (editT ? 'Xong' : 'Sửa') + '</button></div><div class="list">';
-    if(!a.length) h += '<p class="muted">' + (formId === 'addTodo' ? 'Hôm nay chưa có việc nào. Thêm việc đầu tiên bên dưới nhé.' : 'Chưa có việc cần làm cho ngày này.') + '</p>';
+    if(!a.length) h += '<p class="muted">' + (formId === 'addTodo' ? 'Hôm nay chưa có việc nào. Bấm Sửa để thêm việc.' : 'Chưa có việc cần làm cho ngày này. Bấm Sửa để thêm.') + '</p>';
     a.forEach(function(x){
       var p = x.total ? Math.min(1, x.done / x.total) : 0, ok = x.done >= x.total;
       h += '<div class="goal todo' + (ok ? ' done' : '') + (x.star ? ' starred' : '') + '"><div class="top">'
@@ -1134,7 +1179,8 @@ html[data-night="1"] .trsum{background:#2E2619}
         + (editT ? '<button class="del" data-act="delT" data-d="' + k + '" data-t="' + x.id + '" aria-label="Xoá ' + esc(x.name) + '">×</button>' : '')
         + '</div><div class="bar"><i style="width:' + Math.round(p * 100) + '%"></i></div></div>';
     });
-    h += '</div><form class="add" id="' + formId + '"><input type="text" class="tdName" placeholder="Ví dụ: Làm bài tập KTQT" maxlength="80" aria-label="Tên việc">'
+    h += '</div>';
+    if(editT) h += '<form class="add" id="' + formId + '"><input type="text" class="tdName" placeholder="Ví dụ: Làm bài tập KTQT" maxlength="80" aria-label="Tên việc">'
       + '<input type="number" class="tdN" min="1" max="999" value="1" inputmode="numeric" aria-label="Số lượng cần làm"><button class="btn primary" type="submit">Thêm</button></form>';
     return h;
   }
@@ -1166,7 +1212,9 @@ html[data-night="1"] .trsum{background:#2E2619}
       + '<span class="pill" style="color:var(--sky-d)">Nước ' + LIT(w) + ' L</span>'
       + '<span class="pill" style="color:var(--navy-d)">Ngủ ' + (sl == null ? '—' : hShort(sl) + ' giờ') + '</span>'
       + '<span class="pill">Chi ' + money(spent) + '</span></div><div class="list">';
-    if(!evs.length) h += '<p class="muted">Chưa có việc nào trong ngày này.</p>';
+    var dcls = classesOn(sd.getDay(), selDay);
+    dcls.forEach(function(c){ h += '<div class="ev" style="background:var(--white)"><span class="tm">' + esc(c.start) + '</span><span class="name">' + esc(c.name) + (c.room ? ' · ' + esc(c.room) : '') + '</span><span class="pill">Lớp học</span></div>'; });
+    if(!evs.length && !dcls.length) h += '<p class="muted">Chưa có việc nào trong ngày này.</p>';
     evs.forEach(function(e){
       h += '<div class="ev"><span class="tm">' + esc(e.time || 'Cả ngày') + '</span><span class="name">' + esc(e.title) + '</span><button class="del" data-act="delEv" data-d="' + selDay + '" data-e="' + e.id + '" aria-label="Xoá ' + esc(e.title) + '">×</button></div>';
     });
@@ -1582,22 +1630,59 @@ html[data-night="1"] .trsum{background:#2E2619}
     return true;
   }
 
-  /* ---------- Mục tiêu ---------- */
+  /* ---------- Mục tiêu theo giai đoạn ---------- */
+  // Mục tiêu xa được chia thành mục tiêu gần: năm -> quý -> tháng -> tuần
+  var PHASES = [['long','Dài hạn','lilac'],['year','Năm','navy'],['quarter','Quý (90 ngày)','sky'],['month','Tháng','mint'],['week','Tuần','peach']];
+  function perKey(ph, d){
+    d = d || new Date(); var y = d.getFullYear();
+    if(ph === 'long') return 'long';
+    if(ph === 'year') return String(y);
+    if(ph === 'quarter') return y + '-Q' + (Math.floor(d.getMonth()/3) + 1);
+    if(ph === 'month') return y + '-' + pad(d.getMonth() + 1);
+    var m = new Date(d); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return 'W' + key(m);
+  }
+  function perLabel(ph, k){
+    if(ph === 'long') return 'Tầm nhìn 3–5 năm';
+    if(ph === 'year') return 'Năm ' + k;
+    if(ph === 'quarter'){ var q = +k.slice(-1), y = k.slice(0, 4); return 'Quý ' + q + '/' + y + ' (tháng ' + (q*3 - 2) + '–' + (q*3) + ')'; }
+    if(ph === 'month') return 'Tháng ' + (+k.slice(5)) + '/' + k.slice(0, 4);
+    var a = new Date(k.slice(1) + 'T00:00:00'), b = new Date(a); b.setDate(b.getDate() + 6);
+    return 'Tuần ' + pad(a.getDate()) + '/' + pad(a.getMonth()+1) + ' – ' + pad(b.getDate()) + '/' + pad(b.getMonth()+1);
+  }
+  function goalRow(g, old){
+    var p = g.total ? Math.min(1, g.done/g.total) : 0, ok = g.done >= g.total;
+    var par = g.parent ? S.goals.filter(function(x){ return x.id === g.parent; })[0] : null;
+    return '<div class="goal' + (ok ? ' done' : '') + '"><div class="top"><span class="name">' + esc(g.name) + '</span>'
+      + '<span class="cnt">' + g.done + '/' + g.total + (ok ? ' · Xong' : '') + '</span>'
+      + (old && !ok ? '<button class="link" data-act="gCarry" data-g="' + g.id + '">Chuyển sang kỳ này</button>' : '')
+      + '<button class="step" data-act="gminus" data-g="' + g.id + '" aria-label="Giảm">−</button>'
+      + '<button class="step" data-act="gplus" data-g="' + g.id + '" aria-label="Tăng">+</button>'
+      + (editG ? '<button class="del" data-act="delG" data-g="' + g.id + '" aria-label="Xoá ' + esc(g.name) + '">×</button>' : '')
+      + '</div><div class="bar"><i style="width:' + Math.round(p*100) + '%"></i></div>'
+      + (par ? '<small class="gpar">↳ cho mục tiêu: ' + esc(par.name) + '</small>' : '') + '</div>';
+  }
   function vGoals(){
-    var h = '';
-    h += '<section class="card lemon span2"><div class="head"><h2>Mục tiêu</h2><button class="link" data-act="editG">' + (editG ? 'Xong' : 'Sửa') + '</button></div><div class="list">';
-    if(!S.goals.length) h += '<p class="muted">Chưa có mục tiêu. Đặt một mục tiêu đo được bên dưới nhé.</p>';
-    S.goals.forEach(function(g){
-      var p = g.total ? Math.min(1, g.done/g.total) : 0, ok = g.done >= g.total;
-      h += '<div class="goal' + (ok ? ' done' : '') + '"><div class="top"><span class="name">' + esc(g.name) + '</span>'
-        + '<span class="cnt">' + g.done + '/' + g.total + (ok ? ' · Xong' : '') + '</span>'
-        + '<button class="step" data-act="gminus" data-g="' + g.id + '" aria-label="Giảm">−</button>'
-        + '<button class="step" data-act="gplus" data-g="' + g.id + '" aria-label="Tăng">+</button>'
-        + (editG ? '<button class="del" data-act="delG" data-g="' + g.id + '" aria-label="Xoá ' + esc(g.name) + '">×</button>' : '')
-        + '</div><div class="bar"><i style="width:' + Math.round(p*100) + '%"></i></div></div>';
+    var h = '<section class="card plain span2"><div class="head"><h2>Mục tiêu theo giai đoạn</h2><button class="btn small' + (editG ? ' primary' : '') + '" data-act="editG">' + (editG ? 'Xong' : 'Sửa') + '</button></div>'
+      + '<p class="muted">Đặt mục tiêu xa ở trên, rồi chia nhỏ dần xuống quý, tháng, tuần. Mục tiêu gần giúp bạn thấy tiến bộ sớm và giữ động lực tốt hơn chỉ có mục tiêu xa. Mỗi mục tiêu nên cụ thể và đếm được (ví dụ "Làm 40 bài tập Excel" thay vì "Giỏi Excel").</p></section>';
+    PHASES.forEach(function(ph, pi){
+      var cur = perKey(ph[0]);
+      var list = S.goals.filter(function(g){ return g.phase === ph[0] && g.per === cur; });
+      var old = S.goals.filter(function(g){ return g.phase === ph[0] && g.per !== cur; }).sort(function(a, b){ return b.per.localeCompare(a.per); });
+      var nd = list.filter(function(g){ return g.done >= g.total; }).length;
+      h += '<section class="card ' + ph[2] + (pi === 0 ? ' span2' : '') + '"><div class="head"><h2>' + ph[1] + '</h2><span class="muted">' + perLabel(ph[0], cur) + (list.length ? ' · ' + nd + '/' + list.length + ' xong' : '') + '</span></div><div class="list">';
+      if(!list.length) h += '<p class="muted">Chưa có mục tiêu' + (pi ? ' cho kỳ này' : '') + '.' + (editG ? '' : ' Bấm Sửa để thêm.') + '</p>';
+      list.forEach(function(g){ h += goalRow(g); });
+      h += '</div>';
+      if(editG){
+        var parents = S.goals.filter(function(g){ var i = PHASES.findIndex(function(x){ return x[0] === g.phase; }); return i < pi && g.per === perKey(g.phase); });
+        h += '<form class="add goalform" data-ph="' + ph[0] + '"><input type="text" class="gName" maxlength="80" placeholder="Mục tiêu ' + ph[1].toLowerCase() + ' mới" aria-label="Tên mục tiêu">'
+          + '<input type="number" class="gN" min="1" max="999" value="' + (pi >= 3 ? 5 : 10) + '" inputmode="numeric" aria-label="Số bước để hoàn thành" style="flex:0 1 90px">'
+          + (parents.length ? '<select class="gPar" aria-label="Thuộc mục tiêu lớn hơn" style="flex:1 1 160px;width:auto"><option value="">Không thuộc mục tiêu nào</option>' + parents.map(function(g){ return '<option value="' + g.id + '">↳ ' + esc(g.name) + '</option>'; }).join('') + '</select>' : '')
+          + '<button class="btn primary" type="submit">Thêm</button></form>';
+      }
+      if(old.length) h += '<details><summary>Các kỳ trước (' + old.length + ')</summary><div class="list" style="margin-top:6px">' + old.map(function(g){ return '<p class="muted" style="margin:4px 0 0">' + perLabel(ph[0], g.per) + '</p>' + goalRow(g, true); }).join('') + '</div></details>';
+      h += '</section>';
     });
-    h += '</div><form class="add" id="addGoal"><input type="text" id="newGoal" placeholder="Mục tiêu mới" maxlength="80" aria-label="Tên mục tiêu"><input type="number" id="newGoalN" min="1" max="999" value="10" aria-label="Số bước để hoàn thành"><button class="btn" type="submit">Thêm</button></form></section>';
-
     return h;
   }
 
@@ -1609,6 +1694,12 @@ html[data-night="1"] .trsum{background:#2E2619}
       S.fixGvKHDL = true; ch = true;
     }
     if(seedTranscript()) ch = true;
+    if(!S.goalPhV){ S.goals.forEach(function(g){ if(!g.phase){ g.phase = 'year'; g.per = perKey('year'); } }); S.goalPhV = 1; ch = true; }
+    if(!S.trRegV){ // môn có trong lịch học thì xem như đã đăng ký
+      var lhps = S.classes.map(function(c){ return c.lhp || ''; }).join(' ');
+      (S.transcript || []).forEach(function(r){ if(r.code && lhps.indexOf(r.code) >= 0) r.reg = true; });
+      S.trRegV = 1; ch = true;
+    }
     return ch;
   }
 
@@ -1684,7 +1775,8 @@ html[data-night="1"] .trsum{background:#2E2619}
   var hasScore = function(r){ return r.score != null && r.score !== ''; };
   var f1 = function(v){ return (Math.round(v*10)/10).toFixed(1); }, f2 = function(v){ return (Math.round(v*100)/100).toFixed(2); };
   var trScale = lsGet('nangcap-trscale') || 10, editTr = false, trDelAsk = null;
-  function trGrp(r){ return r.score === 'P' ? 0 : hasScore(r) ? 1 : 2; }
+  function trGrp(r){ return r.score === 'P' ? 0 : (hasScore(r) || r.reg) ? 1 : 2; }
+  var TRG = ['Miễn / bảo lưu (P)', 'Đã đăng ký', 'Chưa đăng ký'];
   function trOrdered(){ var a = S.transcript || []; return [0, 1, 2].reduce(function(o, g){ return o.concat(a.filter(function(r){ return trGrp(r) === g; })); }, []); }
   function trStats(){
     var a = S.transcript || [], reg = 0, pass = 0, pTc = 0, s10 = 0, s4 = 0, w = 0;
@@ -1695,32 +1787,49 @@ html[data-night="1"] .trsum{background:#2E2619}
       var g = grade(r.score); reg += r.tc; if(g.l !== 'F') pass += r.tc;
       s10 += r.score * r.tc; s4 += g.g4 * r.tc; w += r.tc;
     });
-    return {reg: reg, pass: pass, pTc: pTc, avg10: w ? s10/w : null, avg4: w ? s4/w : null};
+    var cur = 0, todo = 0;
+    a.forEach(function(r){ if(hasScore(r)) return; if(r.reg) cur += r.tc; else todo += r.tc; });
+    var total = S.trTotal || 123, left = Math.max(0, total - pass - pTc);
+    return {reg: reg, pass: pass, pTc: pTc, avg10: w ? s10/w : null, avg4: w ? s4/w : null, cur: cur, todo: todo, total: total, left: left, after: Math.max(0, left - cur)};
   }
   function vTranscript(){
     if(!S.transcript) S.transcript = [];
-    var list = trOrdered(), st = trStats(), nG = (S.transcript).filter(hasScore).length;
+    var list = trOrdered(), st = trStats(), lastG = -1;
     var h = '<section class="card plain span2 trcard"><div class="head"><h2>Academy Transcript</h2><span class="trtools">'
       + '<span class="chips"><button class="chip' + (trScale === 10 ? ' on' : '') + '" data-act="trScale" data-v="10">Thang 10</button><button class="chip' + (trScale === 4 ? ' on' : '') + '" data-act="trScale" data-v="4">Thang 4</button></span>'
-      + '<button class="btn small' + (editTr ? ' primary' : '') + '" data-act="editTr">' + (editTr ? 'Xong' : 'Sửa / nhập điểm') + '</button></span></div>'
+      + '<button class="btn small' + (editTr ? ' primary' : '') + '" data-act="editTr">' + (editTr ? 'Xong' : 'Sửa') + '</button></span></div>'
       + '<div class="trwrap"><table class="trt"><thead><tr><th>STT</th><th class="trn">Tên HP</th><th>Số TC</th><th>Điểm' + (editTr ? ' (nhập thang 10)' : trScale === 4 ? ' (thang 4)' : ' (thang 10)') + '</th><th>Điểm chữ</th>' + (editTr ? '<th></th>' : '') + '</tr></thead><tbody>';
     list.forEach(function(r, i){
       var g = hasScore(r) ? grade(r.score) : null;
-      if(i === nG && nG) h += '<tr class="trsep"><td colspan="' + (editTr ? 6 : 5) + '">Chưa có điểm</td></tr>';
+      var gi = trGrp(r);
+      if(gi !== lastG){ lastG = gi; var gtc = list.filter(function(x){ return trGrp(x) === gi; }).reduce(function(s0, x){ return s0 + x.tc; }, 0); h += '<tr class="trsep"><td colspan="' + (editTr ? 6 : 5) + '">' + TRG[gi] + ' · ' + gtc + ' TC</td></tr>'; }
       var cell;
       if(editTr) cell = '<input class="trScore" data-m="' + r.id + '" type="text" inputmode="decimal" maxlength="4" value="' + (hasScore(r) ? (r.score === 'P' ? 'P' : f1(r.score)) : '') + '" placeholder="–" aria-label="Điểm ' + esc(r.name) + '">';
       else cell = !g ? '' : r.score === 'P' ? 'P' : trScale === 10 ? f1(r.score) : f1(g.g4);
-      h += '<tr' + (g && g.l === 'F' ? ' class="fail"' : '') + (editTr ? ' data-m="' + r.id + '" data-g="' + trGrp(r) + '"' : '') + '><td>' + (editTr ? '<span class="trDrag" title="Kéo để di chuyển" aria-label="Kéo để di chuyển">⠿</span>' : (i + 1)) + '</td><td class="trn">' + esc(r.name) + '</td><td>' + r.tc + '</td><td>' + cell + '</td><td class="trl">' + (g ? g.l : '') + '</td>'
-        + (editTr ? '<td class="trbtn"><button class="del" data-act="trDel" data-m="' + r.id + '"' + (trDelAsk === r.id ? ' style="color:#D7263D;width:auto;border-radius:99px;padding:0 8px;font-size:.75rem">Xoá?' : ' aria-label="Xoá học phần">×') + '</button></td>' : '')
+      var mv = editTr && !hasScore(r) ? '<button class="link trmv" data-act="trReg" data-m="' + r.id + '" data-v="' + (r.reg ? 0 : 1) + '">' + (r.reg ? '↓ Chưa ĐK' : '↑ Đăng ký') + '</button>' : '';
+      h += '<tr' + (g && g.l === 'F' ? ' class="fail"' : '') + (editTr ? ' data-m="' + r.id + '" data-g="' + trGrp(r) + '" data-s="' + (hasScore(r) ? 1 : 0) + '"' : '') + '><td>' + (editTr ? '<span class="trDrag" title="Kéo để di chuyển" aria-label="Kéo để di chuyển">⠿</span>' : (i + 1)) + '</td><td class="trn">' + esc(r.name) + '</td><td>' + r.tc + '</td><td>' + cell + '</td><td class="trl">' + (g ? g.l : '') + '</td>'
+        + (editTr ? '<td class="trbtn">' + mv + '<button class="del" data-act="trDel" data-m="' + r.id + '"' + (trDelAsk === r.id ? ' style="color:#D7263D;width:auto;border-radius:99px;padding:0 8px;font-size:.75rem">Xoá?' : ' aria-label="Xoá học phần">×') + '</button></td>' : '')
         + '</tr>';
     });
     if(!list.length) h += '<tr><td colspan="5" class="muted">Chưa có học phần nào.</td></tr>';
-    h += '</tbody></table></div>'
-      + '<div class="trsum"><div><p>- ĐVHT đạt: <b>' + st.pass + '</b></p><p>- Điểm TB (thang ' + trScale + '): <b>' + (st.avg10 == null ? '—' : trScale === 10 ? f2(st.avg10) : f2(st.avg4)) + '</b></p><p>- Tín chỉ miễn/bảo lưu (P): <b>' + st.pTc + '</b></p></div>'
-      + '<div><p>- Tổng số ĐVHT tích lũy/Số ĐK: <b>' + st.pass + '/' + st.reg + '</b></p><p>- Điểm TB chung: <b>' + (st.avg10 == null ? '—' : f2(st.avg10) + ' (thang 10) · ' + f2(st.avg4) + ' (thang 4)') + '</b></p><p>- Tiến độ CTĐT: <b>' + (st.pass + st.pTc) + '/' + (S.trTotal || 123) + ' TC</b></p></div></div>'
-      + '<form class="add" id="addTr"><input type="text" id="trName" maxlength="100" placeholder="Tên học phần mới" aria-label="Tên học phần"><input type="number" id="trTc" min="0" max="20" value="3" inputmode="numeric" aria-label="Số tín chỉ"><button class="btn primary" type="submit">Thêm học phần</button></form>'
-      + '<p class="muted">Bấm Sửa / nhập điểm ở đầu bảng để nhập điểm thang 10 (ví dụ 8,5), xoá học phần, hoặc giữ biểu tượng ⠿ rồi kéo thả để di chuyển (chỉ đổi chỗ trong cùng nhóm: môn P, môn có điểm, môn chưa có điểm). Trang tự quy đổi sang điểm chữ và thang 4. Gõ P cho môn được miễn hoặc bảo lưu: tính vào tín chỉ tích lũy nhưng không tính điểm TB. Môn 0 tín chỉ không tính điểm TB.</p></section>';
-    return h;
+    h += '</tbody></table></div>';
+    var pc = function(v){ return Math.min(100, v / st.total * 100); }, h0 = h;
+    h = '<div class="trtiles">'
+      + '<div class="stat mint"><b>' + (st.avg10 == null ? '—' : f2(st.avg10)) + '</b><span>Điểm TB thang 10</span></div>'
+      + '<div class="stat sky"><b>' + (st.avg4 == null ? '—' : f2(st.avg4)) + '</b><span>Điểm TB thang 4</span></div>'
+      + '<div class="stat lilac"><b>' + st.pass + '</b><span>TC đạt (có điểm)</span></div>'
+      + '<div class="stat lemon"><b>' + st.pTc + '</b><span>TC miễn / bảo lưu (P)</span></div>'
+      + '<div class="stat peach"><b>' + st.cur + '</b><span>TC đang học (đã ĐK, chưa có điểm)</span></div>'
+      + '<div class="stat pink"><b>' + st.left + '</b><span>TC còn phải hoàn thành</span></div>'
+      + '</div>'
+      + '<div class="trprog"><div class="head"><b>Tiến độ CTĐT: ' + (st.pass + st.pTc) + '/' + st.total + ' TC</b>'
+      + (editTr ? '<form class="add" id="trTotalF"><span class="muted">Tổng TC của CTĐT</span><input type="number" id="trTotalIn" min="1" max="300" value="' + st.total + '" style="width:80px;flex:none"><button class="btn small" type="submit">Lưu</button></form>' : '<span class="muted">' + Math.round((st.pass + st.pTc) / st.total * 100) + '% hoàn thành</span>') + '</div>'
+      + '<div class="trbar"><i style="width:' + pc(st.pass) + '%;background:var(--mint-d)"></i><i style="width:' + pc(st.pTc) + '%;background:var(--lemon-d)"></i><i style="width:' + pc(st.cur) + '%;background:var(--peach-d)"></i></div>'
+      + '<div class="legend"><span><i style="background:var(--mint-d)"></i>Đạt ' + st.pass + '</span><span><i style="background:var(--lemon-d)"></i>Miễn ' + st.pTc + '</span><span><i style="background:var(--peach-d)"></i>Đang học ' + st.cur + '</span><span><i style="background:var(--line)"></i>Còn lại sau kỳ này ' + st.after + '</span></div>'
+      + '<p class="muted">Còn <b>' + st.left + ' TC</b> để tốt nghiệp. Nếu qua hết các môn đang học, sẽ còn <b>' + st.after + ' TC</b>. Danh sách chưa đăng ký hiện có ' + st.todo + ' TC (gồm cả môn tự chọn nên có thể nhiều hơn số cần học).</p></div>';
+    h = h0.replace('<div class="trwrap">', h + '<div class="trwrap">');
+    if(editTr) h += '<form class="add" id="addTr"><input type="text" id="trName" maxlength="100" placeholder="Tên học phần mới" aria-label="Tên học phần"><input type="number" id="trTc" min="0" max="20" value="3" inputmode="numeric" aria-label="Số tín chỉ"><button class="btn primary" type="submit">Thêm học phần</button></form>';
+    return h + '</section>';
   }
   function trMove(id, dir){
     var a = S.transcript, r = a.filter(function(x){ return x.id === id; })[0]; if(!r) return;
@@ -1739,7 +1848,7 @@ html[data-night="1"] .trsum{background:#2E2619}
       var hd = e.target.closest && e.target.closest('.trDrag'); if(!hd) return;
       var row = hd.closest('tr[data-m]'); if(!row) return;
       e.preventDefault();
-      drag = {id: row.dataset.m, g: row.dataset.g, row: row, target: null, after: false, y: e.clientY};
+      drag = {id: row.dataset.m, g: row.dataset.g, s: row.dataset.s, row: row, target: null, after: false, y: e.clientY};
       row.classList.add('dragging'); document.body.classList.add('trdragging');
     });
     document.addEventListener('pointermove', function(e){
@@ -1747,9 +1856,10 @@ html[data-night="1"] .trsum{background:#2E2619}
       e.preventDefault(); drag.y = e.clientY;
       var el = document.elementFromPoint(e.clientX, e.clientY), tr = el && el.closest && el.closest('tr[data-m]');
       clearMarks(); drag.target = null;
-      if(tr && tr !== drag.row && tr.dataset.g === drag.g){
+      var okG = tr && (tr.dataset.g === drag.g || (drag.g !== '0' && tr.dataset.g !== '0' && !(drag.s === '1' && tr.dataset.g === '2')));
+      if(tr && tr !== drag.row && okG){
         var rc = tr.getBoundingClientRect(); drag.after = e.clientY > rc.top + rc.height/2;
-        tr.classList.add(drag.after ? 'dropa' : 'dropb'); drag.target = tr.dataset.m;
+        tr.classList.add(drag.after ? 'dropa' : 'dropb'); drag.target = tr.dataset.m; drag.tg = tr.dataset.g;
       }
       if(e.clientY < 60) window.scrollBy(0, -12); else if(e.clientY > innerHeight - 60) window.scrollBy(0, 12);
     }, {passive: false});
@@ -1761,6 +1871,7 @@ html[data-night="1"] .trsum{background:#2E2619}
       a.splice(a.indexOf(r), 1);
       var ti = a.findIndex(function(x){ return x.id === d.target; }); if(ti < 0){ a.push(r); return; }
       a.splice(d.after ? ti + 1 : ti, 0, r);
+      if(d.tg && d.tg !== d.g && !hasScore(r)) r.reg = d.tg === '1';
       save(); render();
     }
     document.addEventListener('pointerup', end);
@@ -1931,7 +2042,7 @@ html[data-night="1"] .trsum{background:#2E2619}
     h += '<section class="card lemon span2"><div class="head"><h2>Ví tập trung</h2></div><div class="stats stats3">'
       + '<div class="stat mint"><b>' + money(earnR) + '</b><span>kiếm được (' + hrs(inMins) + ' giờ tập trung' + (clsH ? ' + ' + clsH + ' giờ học' : '') + ')</span></div>'
       + '<div class="stat pink"><b>' + money(spent) + '</b><span>đã chi</span></div>'
-      + '<div class="stat lemon' + (netR < 0 ? ' neg' : '') + '"><b>' + money(netR) + '</b><span>' + (netR < 0 ? 'chi vượt' : 'dư ra') + ' trong ' + unit + '</span></div></div>'
+      + '<div class="stat lemon' + (netR < 0 ? ' neg' : '') + '" style="background:var(--white)"><b>' + money(netR) + '</b><span>' + (netR < 0 ? 'chi vượt' : 'dư ra') + ' trong ' + unit + '</span></div></div>'
       + '<p class="muted">Số dư hiện có (còn được chi): <b>' + money(wBal()) + '</b>. Chỉ tính các ngày từ ' + dmy(ws) + ', khi bắt đầu dùng ví.</p></section>';
 
     // thống kê tập trung
@@ -2121,7 +2232,7 @@ html[data-night="1"] .trsum{background:#2E2619}
     applyLook();
     lastSig = '';
     var h = vHeader();
-    h += tab === 'lich' ? vCal() : tab === 'chi-tieu' ? vMoney() + vVault() : tab === 'bao-cao' ? vReport() : tab === 'lich-hoc' ? vClasses() : tab === 'habits' ? vHabits() : tab === 'muc-tieu' ? vGoals() : tab === 'bang-diem' ? vTranscript() : vToday();
+    h += tab === 'lich' ? vClasses() + vCal() : tab === 'chi-tieu' ? vMoney() + vVault() : tab === 'bao-cao' ? vReport() : tab === 'lich-hoc' ? vClasses() : tab === 'habits' ? vHabits() : tab === 'muc-tieu' ? vGoals() : tab === 'bang-diem' ? vTranscript() : vToday();
     morphInto(app, '<div class="shell' + (sideCol ? ' col' : '') + (sideOpen ? ' mopen' : '') + '"><div class="mtop"><button class="navbtn" data-act="sideOpen" aria-label="Mở menu">☰</button><b>My Life Dashboard</b></div>' + vSide() + '<div class="sback" data-act="sideClose"></div><main class="wrap">' + h + '</main></div>' + vFocus());
     updateTimer();
     renderCat();
@@ -2254,7 +2365,7 @@ html[data-night="1"] .trsum{background:#2E2619}
   function saveCal(){ lsSet(LC, {y: calY, m: calM, sel: selDay}); }
 
   window.addEventListener('hashchange', function(){
-    var h = location.hash.slice(1);
+    var h = location.hash.slice(1); if(h === 'lich-hoc'){ location.replace('#lich'); return; }
     if(validTab(h) && h !== tab){ tab = h; sideOpen = false; lsSet(LTab, tab); render(); window.scrollTo(0,0); }
   });
 
@@ -2279,6 +2390,7 @@ html[data-night="1"] .trsum{background:#2E2619}
     else if(a === 'trScale'){ trScale = +b.dataset.v; lsSet('nangcap-trscale', trScale); render(); }
     else if(a === 'editTr'){ editTr = !editTr; trDelAsk = null; render(); }
     else if(a === 'trUp' || a === 'trDown') trMove(b.dataset.m, a === 'trUp' ? -1 : 1);
+    else if(a === 'trReg'){ var rg = (S.transcript || []).filter(function(x){ return x.id === b.dataset.m; })[0]; if(rg){ rg.reg = b.dataset.v === '1'; save(); render(); } }
     else if(a === 'trDel' && trDelAsk !== b.dataset.m){ trDelAsk = b.dataset.m; render(); setTimeout(function(){ if(trDelAsk){ trDelAsk = null; render(); } }, 4000); }
     else if(a === 'trDel'){ var dm = b.dataset.m; trDelAsk = null; S.transcript = S.transcript.filter(function(x){ return x.id !== dm; }); save(); render(); }
     else if(a === 'clsDay'){ var cd0 = S.classes.filter(function(c){ return c.id === b.dataset.c; })[0]; if(cd0){ cd0.day = +b.dataset.v; save(); render(); } }
@@ -2337,6 +2449,7 @@ html[data-night="1"] .trsum{background:#2E2619}
       }
     }
     else if(a === 'delH'){ S.habits = S.habits.filter(function(x){ return x.id !== b.dataset.h; }); save(); render(); }
+    else if(a === 'gCarry'){ var gc = S.goals.filter(function(x){ return x.id === b.dataset.g; })[0]; if(gc){ gc.per = perKey(gc.phase); save(); render(); } }
     else if(a === 'delG'){ S.goals = S.goals.filter(function(x){ return x.id !== b.dataset.g; }); save(); render(); }
     else if(a === 'gplus' || a === 'gminus'){
       var g = S.goals.filter(function(x){ return x.id === b.dataset.g; })[0];
@@ -2421,6 +2534,10 @@ html[data-night="1"] .trsum{background:#2E2619}
       if(!tot) delete S.focus[fk]; else { var fr = S.focus[fk] || {n: 0, m: 0}; fr.m = tot; S.focus[fk] = fr; }
       bumpF(); ffDay = fk; ffMsg = 'Đã sửa ngày ' + dmy(fk) + ': ' + hm(old) + ' → ' + hm(tot) + '.';
       save(); render();
+    } else if(f.classList.contains('goalform')){
+      var gn = f.querySelector('.gName').value.trim(); if(!gn) return;
+      var gk = Math.max(1, Math.min(999, parseInt(f.querySelector('.gN').value, 10) || 1)), gp = f.querySelector('.gPar'), ph0 = f.dataset.ph;
+      S.goals.push({id: uid('g'), name: gn, done: 0, total: gk, phase: ph0, per: perKey(ph0), parent: gp && gp.value ? gp.value : ''}); save(); render();
     } else if(id === 'addGoal'){
       v = $('#newGoal').value.trim(); var k = Math.max(1, Math.min(999, parseInt($('#newGoalN').value, 10) || 1));
       if(!v) return;
@@ -2472,6 +2589,9 @@ html[data-night="1"] .trsum{background:#2E2619}
       else if(classEdit === 'new'){ rec.id = uid('c'); S.classes.push(rec); classEdit = null; }
       else { rec.id = uid('c'); S.classes.push(rec); }
       save(); render();
+    } else if(id === 'trTotalF'){
+      var tt = parseInt($('#trTotalIn').value, 10); if(!tt || tt < 1) return;
+      S.trTotal = Math.min(300, tt); save(); render();
     } else if(id === 'addTr'){
       v = $('#trName').value.trim(); if(!v) return;
       var tcv = Math.max(0, Math.min(20, parseInt($('#trTc').value, 10) || 0));
