@@ -532,7 +532,7 @@ html[data-night="1"] .hbm.on{background:#2B4A6B;color:#CFEAFF}
 /* Academy Transcript */
 .trtools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}.trcard .chip{background:var(--bg)}.trcard .chip.on{background:#1F9AA8;color:#fff}
 .trwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.trt{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+.trt{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 .trt th{background:var(--bg);font-weight:800;padding:8px 6px;border:1px solid var(--line);text-align:center}
 .trt td{border:1px solid var(--line);padding:5px 6px;text-align:center}
 .trt td.trn,.trt th.trn{text-align:left}
@@ -637,9 +637,10 @@ html[data-night="1"] .trsum{background:#2E2619}
   .slogo svg{width:36px;height:36px}.sname{font-size:1.12rem}
   .stimer .clock{font-size:1.4rem}
   .hbt{font-size:.76rem}.hdot{width:14px;height:14px}.hbt .hbn{font-size:.88rem}
-  .trt{font-size:.84rem}.trt th{padding:6px}.trt td{padding:4px 6px}
+  .trt{font-size:.98rem}.trt th{padding:7px 6px}.trt td{padding:5px 6px}
 }
-.trtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.trtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.trtiles .stat{background:var(--white);border:2px solid var(--line)}.trtiles .stat b{font-size:1.45rem}.trtiles .stat span{font-size:.82rem}
+.trcard .muted,.trcard .legend{font-size:.92rem}.trcard h2{font-size:1.3rem}
 .trprog{display:grid;gap:8px;background:var(--bg);border-radius:14px;padding:12px 14px}
 .trbar{display:flex;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.trbar i{display:block;height:100%}
 .trmv{font-size:.72rem;padding:2px 8px;margin-right:4px;white-space:nowrap}
@@ -995,10 +996,8 @@ html[data-night="1"] .trsum{background:#2E2619}
       + '</div>'
       + '<div class="head"><p class="status" id="status">' + esc(statusMsg) + '</p><button class="link" data-act="look" aria-expanded="' + lookOpen + '">' + (lookOpen ? 'Đóng' : 'Đổi giao diện') + '</button></div>';
     if(tab !== 'hom-nay'){
-      var tn = TABS.filter(function(x){ return x[0] === tab; })[0], wb2 = wBal();
-      h = '<header class="card plain span2 slim"><div class="head"><div class="txt"><p class="date">' + DAYS[now.getDay()] + ', ' + pad(now.getDate()) + '/' + pad(now.getMonth()+1) + '/' + now.getFullYear() + '</p><h1>Chào ' + esc(nm()) + '!</h1></div>'
-        + '<div class="slimr"><span class="wallet' + (wb2 < 0 ? ' neg' : '') + '">' + COIN + money(wb2) + '</span><button class="link" data-act="look" aria-expanded="' + lookOpen + '">' + (lookOpen ? 'Đóng' : 'Đổi giao diện') + '</button></div></div>'
-        + '<p class="status" id="status">' + esc(statusMsg) + '</p>';
+      if(!lookOpen) return '';
+      h = '<header class="card plain span2"><div class="head"><h2>Đổi giao diện</h2><button class="link" data-act="look" aria-expanded="true">Đóng</button></div>';
     }
     if(lookOpen){
       h += '<div class="lookbox"><div class="chips"><span class="lbl">Bộ màu</span>';
@@ -1820,7 +1819,8 @@ html[data-night="1"] .trsum{background:#2E2619}
       + '<div class="stat lilac"><b>' + st.pass + '</b><span>TC đạt (có điểm)</span></div>'
       + '<div class="stat lemon"><b>' + st.pTc + '</b><span>TC miễn / bảo lưu (P)</span></div>'
       + '<div class="stat peach"><b>' + st.cur + '</b><span>TC đang học (đã ĐK, chưa có điểm)</span></div>'
-      + '<div class="stat pink"><b>' + st.left + '</b><span>TC còn phải hoàn thành</span></div>'
+      + '<div class="stat pink"><b>' + st.left + '</b><span>TC còn phải hoàn thành (chưa có điểm)</span></div>'
+      + '<div class="stat navy"><b>' + st.after + '</b><span>TC còn phải đăng ký thêm</span></div>'
       + '</div>'
       + '<div class="trprog"><div class="head"><b>Tiến độ CTĐT: ' + (st.pass + st.pTc) + '/' + st.total + ' TC</b>'
       + (editTr ? '<form class="add" id="trTotalF"><span class="muted">Tổng TC của CTĐT</span><input type="number" id="trTotalIn" min="1" max="300" value="' + st.total + '" style="width:80px;flex:none"><button class="btn small" type="submit">Lưu</button></form>' : '<span class="muted">' + Math.round((st.pass + st.pTc) / st.total * 100) + '% hoàn thành</span>') + '</div>'
