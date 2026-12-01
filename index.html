@@ -639,7 +639,7 @@ html[data-night="1"] .trsum{background:#2E2619}
   .hbt{font-size:.76rem}.hdot{width:14px;height:14px}.hbt .hbn{font-size:.88rem}
   .trt{font-size:.98rem}.trt th{padding:7px 6px}.trt td{padding:5px 6px}
 }
-.trtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.trtiles .stat{background:var(--white);border:2px solid var(--line)}.trtiles .stat b{font-size:1.45rem}.trtiles .stat span{font-size:.82rem}
+.trtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media (max-width:760px){.trtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}.trtiles .stat{background:var(--white);border:2px solid var(--line)}.trtiles .stat b{font-size:1.45rem}.trtiles .stat span{font-size:.82rem}
 .trcard .muted,.trcard .legend{font-size:.92rem}.trcard h2{font-size:1.3rem}
 .trprog{display:grid;gap:8px;background:var(--bg);border-radius:14px;padding:12px 14px}
 .trbar{display:flex;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.trbar i{display:block;height:100%}
@@ -1813,14 +1813,13 @@ html[data-night="1"] .trsum{background:#2E2619}
     if(!list.length) h += '<tr><td colspan="5" class="muted">Chưa có học phần nào.</td></tr>';
     h += '</tbody></table></div>';
     var pc = function(v){ return Math.min(100, v / st.total * 100); }, h0 = h;
+    var regAll = (S.transcript || []).reduce(function(a0, r){ return a0 + ((hasScore(r) || r.reg) ? r.tc : 0); }, 0), notReg = Math.max(0, st.total - regAll);
     h = '<div class="trtiles">'
-      + '<div class="stat mint"><b>' + (st.avg10 == null ? '—' : f2(st.avg10)) + '</b><span>Điểm TB thang 10</span></div>'
-      + '<div class="stat sky"><b>' + (st.avg4 == null ? '—' : f2(st.avg4)) + '</b><span>Điểm TB thang 4</span></div>'
-      + '<div class="stat lilac"><b>' + st.pass + '</b><span>TC đạt (có điểm)</span></div>'
-      + '<div class="stat lemon"><b>' + st.pTc + '</b><span>TC miễn / bảo lưu (P)</span></div>'
-      + '<div class="stat peach"><b>' + st.cur + '</b><span>TC đang học (đã ĐK, chưa có điểm)</span></div>'
-      + '<div class="stat pink"><b>' + st.left + '</b><span>TC còn phải hoàn thành (chưa có điểm)</span></div>'
-      + '<div class="stat navy"><b>' + st.after + '</b><span>TC còn phải đăng ký thêm</span></div>'
+      + '<div class="stat mint"><b>' + (st.avg10 == null ? '—' : f2(st.avg10)) + '</b><span>Thang điểm 10</span></div>'
+      + '<div class="stat sky"><b>' + (st.avg4 == null ? '—' : f2(st.avg4)) + '</b><span>Thang điểm 4</span></div>'
+      + '<div class="stat lilac"><b>' + st.total + '</b><span>Tổng số tín chỉ phải học</span></div>'
+      + '<div class="stat peach"><b>' + regAll + '</b><span>Số tín chỉ đã đăng ký' + (st.pTc ? ' (gồm ' + st.pTc + ' TC miễn)' : '') + '</span></div>'
+      + '<div class="stat pink"><b>' + notReg + '</b><span>Còn lại chưa đăng ký</span></div>'
       + '</div>'
       + '<div class="trprog"><div class="head"><b>Tiến độ CTĐT: ' + (st.pass + st.pTc) + '/' + st.total + ' TC</b>'
       + (editTr ? '<form class="add" id="trTotalF"><span class="muted">Tổng TC của CTĐT</span><input type="number" id="trTotalIn" min="1" max="300" value="' + st.total + '" style="width:80px;flex:none"><button class="btn small" type="submit">Lưu</button></form>' : '<span class="muted">' + Math.round((st.pass + st.pTc) / st.total * 100) + '% hoàn thành</span>') + '</div>'
